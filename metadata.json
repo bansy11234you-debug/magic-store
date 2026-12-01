@@ -1,0 +1,6 @@
+{
+  "name": "마법마켓 (Magic Market)",
+  "description": "달빛 아래 숨겨진 비밀 소품 상점 - 마녀의 비밀 레시피와 마법 소품을 만나보세요.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

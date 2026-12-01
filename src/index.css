@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pastelPurple: #e9d5ff;
+  --color-pastelPink: #fbcfe8;
+  --color-pastelMint: #ccfbf1;
+  --color-pastelYellow: #fef08a;
+  --color-deepPurple: #581c87;
+  --color-cuteDark: #2e1065;
+  --color-bubblePink: #ec4899;
+  --color-cauldronBlack: #1f1e24;
+  --font-cute: 'Jua', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  word-break: keep-all;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: linear-gradient(180deg, #fff5fa 0%, #faf5ff 50%, #fdf4ff 100%);
+  color: #3b2d4a;
+  overflow-x: clip;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.title-font {
+  font-family: 'Jua', sans-serif;
+}
+
+.cute-card {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cute-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 16px 30px -10px rgba(236, 72, 153, 0.25);
+  }
+}
+
+/* 메인 로고 마녀 둥실 모션 */
+@keyframes floatCute {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+.witch-float {
+  animation: floatCute 3.6s ease-in-out infinite;
+}
+
+/* 핑크 기포 뽀글뽀글 */
+@keyframes bubbleUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.4; }
+  50% { transform: translateY(-4px) scale(1.1); opacity: 0.9; }
+  100% { transform: translateY(-8px) scale(0.6); opacity: 0.2; }
+}
+.bubble-anim {
+  animation: bubbleUp 2s infinite ease-in-out;
+}
+
+/* 양옆 위젯 전용 둥실둥실 모션 */
+@keyframes wingBobA {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(1.2deg); }
+}
+@keyframes wingBobB {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1.5deg); }
+}
+@keyframes wingBobC {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(-1deg); }
+}
+.wing-float-1 { animation: wingBobA 4.2s ease-in-out infinite; }
+.wing-float-2 { animation: wingBobB 4.8s ease-in-out infinite 0.5s; }
+.wing-float-3 { animation: wingBobC 5.2s ease-in-out infinite 1.1s; }
+.wing-float-4 { animation: wingBobB 4.4s ease-in-out infinite 0.2s; }
+.wing-float-5 { animation: wingBobA 5.0s ease-in-out infinite 0.8s; }
+.wing-float-6 { animation: wingBobC 4.6s ease-in-out infinite 1.4s; }
+
+.wing-widget-card {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.wing-widget-card:hover {
+  transform: scale(1.04) translateY(-3px) !important;
+  box-shadow: 0 16px 25px -8px rgba(236, 72, 153, 0.3);
+  animation-play-state: paused;
+}
+
+@keyframes cauldronShake {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.1) rotate(-8deg); }
+  40% { transform: scale(1.15) rotate(8deg); }
+  60% { transform: scale(1.1) rotate(-6deg); }
+  80% { transform: scale(1.05) rotate(4deg); }
+}
+.cauldron-shaking {
+  animation: cauldronShake 0.7s ease-in-out;
+}
+
+@keyframes crystalPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(168, 85, 247, 0.4)); }
+  50% { transform: scale(1.1); filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.7)); }
+}
+.crystal-glow {
+  display: inline-block;
+  animation: crystalPulse 2.8s infinite ease-in-out;
+}
+
+@keyframes owlTilt {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-4px) rotate(-5deg); }
+  70% { transform: translateY(-2px) rotate(5deg); }
+}
+.owl-tilt {
+  display: inline-block;
+  animation: owlTilt 3.2s infinite ease-in-out;
+}
+
+@keyframes broomWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(4px) rotate(4deg); }
+}
+.broom-anim {
+  display: inline-block;
+  animation: broomWiggle 2s infinite ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (min-width: 768px) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #fdf2f8; }
+  ::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #db2777; }
+}
+
+/* 와이드 화면(1520px 이상) 양옆 위젯 */
+.side-wing {
+  display: none;
+  position: fixed;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 195px;
+  z-index: 30;
+  transition: opacity 0.4s ease-in-out;
+}
+@media (min-width: 1520px) {
+  .side-wing {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .left-wing {
+    left: calc(50% - 576px - 215px);
+  }
+  .right-wing {
+    right: calc(50% - 576px - 215px);
+  }
+}
+
+/* 특징 카드 그리드: PC 4열 / 1024px 이하 2열 / 600px 이하 1열 */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
