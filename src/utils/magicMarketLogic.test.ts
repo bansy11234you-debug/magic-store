@@ -7,7 +7,7 @@ import {
   processCheckout,
   resolveAlchemyRecipe,
 } from './magicMarketLogic';
-import { FORTUNES, PRODUCTS } from '../data/magicMarketData';
+import { FORTUNES, PRODUCTS, withBaseUrl } from '../data/magicMarketData';
 
 test('calculateCartTotal sums product prices accurately', () => {
   const pen = findProductById(1)!;
@@ -75,4 +75,19 @@ test('all 8 products include generated product image paths', () => {
       `Missing generated image for ${product.name}`
     );
   }
+});
+
+test('withBaseUrl prefixes root-relative asset paths for subpath deployments', () => {
+  assert.equal(
+    withBaseUrl('/src/assets/images/test.jpg', '/magic-store/'),
+    '/magic-store/src/assets/images/test.jpg'
+  );
+  assert.equal(
+    withBaseUrl('src/assets/images/test.jpg', '/magic-store'),
+    '/magic-store/src/assets/images/test.jpg'
+  );
+  assert.equal(
+    withBaseUrl('/src/assets/images/test.jpg', '/'),
+    '/src/assets/images/test.jpg'
+  );
 });

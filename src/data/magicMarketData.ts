@@ -25,14 +25,24 @@ export interface AlchemyRecipe {
   side: string;
 }
 
-export const HEART_PEN_IMAGE = '/src/assets/images/real_heart_pen_1796048928784.jpg';
-export const SHOOTING_STAR_ERASER_IMAGE = '/src/assets/images/real_star_eraser_1796048929585.jpg';
-export const CLOUD_JELLY_IMAGE = '/src/assets/images/real_cloud_jelly_1796048930802.jpg';
-export const ORGEL_NECKLACE_IMAGE = '/src/assets/images/real_orgel_necklace_1796048931872.jpg';
-export const SUNLIGHT_MUG_IMAGE = '/src/assets/images/sunlight_mug_cup_1796048481321.jpg';
-export const WHISPER_LETTER_IMAGE = '/src/assets/images/real_whisper_letter_1796048932817.jpg';
-export const DAWN_MASK_IMAGE = '/src/assets/images/dawn_sleep_mask_1796048482374.jpg';
-export const HOURGLASS_IMAGE = '/src/assets/images/real_time_hourglass_1796048932860.jpg';
+const BASE_URL =
+  typeof import.meta.env !== 'undefined' && import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+
+export const withBaseUrl = (assetPath: string, baseUrl: string = BASE_URL): string => {
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${normalizedBase}${assetPath.replace(/^\/+/, '')}`;
+};
+
+export const HEART_PEN_IMAGE = withBaseUrl('src/assets/images/real_heart_pen_1796048928784.jpg');
+export const SHOOTING_STAR_ERASER_IMAGE = withBaseUrl('src/assets/images/real_star_eraser_1796048929585.jpg');
+export const CLOUD_JELLY_IMAGE = withBaseUrl('src/assets/images/real_cloud_jelly_1796048930802.jpg');
+export const ORGEL_NECKLACE_IMAGE = withBaseUrl('src/assets/images/real_orgel_necklace_1796048931872.jpg');
+export const SUNLIGHT_MUG_IMAGE = withBaseUrl('src/assets/images/sunlight_mug_cup_1796048481321.jpg');
+export const WHISPER_LETTER_IMAGE = withBaseUrl('src/assets/images/real_whisper_letter_1796048932817.jpg');
+export const DAWN_MASK_IMAGE = withBaseUrl('src/assets/images/dawn_sleep_mask_1796048482374.jpg');
+export const HOURGLASS_IMAGE = withBaseUrl('src/assets/images/real_time_hourglass_1796048932860.jpg');
 
 export const INITIAL_USER_STARS = 100;
 
