@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import {
   AlchemyModal,
@@ -56,25 +56,56 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!hasOpenModal) return;
 
     const htmlEl = document.documentElement;
     const bodyEl = document.body;
+    const headerEl = document.getElementById('site-header');
+    const scrollY = window.scrollY;
     const scrollbarWidth = window.innerWidth - htmlEl.clientWidth;
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 0;
 
     const prevHtmlOverflow = htmlEl.style.overflow;
     const prevHtmlOverscroll = htmlEl.style.overscrollBehavior;
+    const prevHtmlScrollBehavior = htmlEl.style.scrollBehavior;
+
+    const prevBodyPosition = bodyEl.style.position;
+    const prevBodyTop = bodyEl.style.top;
+    const prevBodyLeft = bodyEl.style.left;
+    const prevBodyRight = bodyEl.style.right;
+    const prevBodyWidth = bodyEl.style.width;
     const prevBodyOverflow = bodyEl.style.overflow;
     const prevBodyOverscroll = bodyEl.style.overscrollBehavior;
     const prevBodyPaddingRight = bodyEl.style.paddingRight;
+    const prevBodyPaddingTop = bodyEl.style.paddingTop;
+
+    const prevHeaderPosition = headerEl?.style.position ?? '';
+    const prevHeaderTop = headerEl?.style.top ?? '';
+    const prevHeaderLeft = headerEl?.style.left ?? '';
+    const prevHeaderRight = headerEl?.style.right ?? '';
 
     htmlEl.style.overflow = 'hidden';
     htmlEl.style.overscrollBehavior = 'none';
+
+    bodyEl.style.position = 'fixed';
+    bodyEl.style.top = `-${scrollY}px`;
+    bodyEl.style.left = '0';
+    bodyEl.style.right = '0';
+    bodyEl.style.width = '100%';
     bodyEl.style.overflow = 'hidden';
     bodyEl.style.overscrollBehavior = 'none';
+
     if (scrollbarWidth > 0) {
       bodyEl.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    if (headerEl && headerHeight > 0) {
+      bodyEl.style.paddingTop = `${headerHeight}px`;
+      headerEl.style.position = 'fixed';
+      headerEl.style.top = '0';
+      headerEl.style.left = '0';
+      headerEl.style.right = scrollbarWidth > 0 ? `${scrollbarWidth}px` : '0';
     }
 
     let lastTouchY = 0;
@@ -130,11 +161,30 @@ export default function App() {
     return () => {
       document.removeEventListener('touchstart', onTouchStart);
       document.removeEventListener('touchmove', onTouchMove);
+
       htmlEl.style.overflow = prevHtmlOverflow;
       htmlEl.style.overscrollBehavior = prevHtmlOverscroll;
+      htmlEl.style.scrollBehavior = 'auto';
+
+      bodyEl.style.position = prevBodyPosition;
+      bodyEl.style.top = prevBodyTop;
+      bodyEl.style.left = prevBodyLeft;
+      bodyEl.style.right = prevBodyRight;
+      bodyEl.style.width = prevBodyWidth;
       bodyEl.style.overflow = prevBodyOverflow;
       bodyEl.style.overscrollBehavior = prevBodyOverscroll;
       bodyEl.style.paddingRight = prevBodyPaddingRight;
+      bodyEl.style.paddingTop = prevBodyPaddingTop;
+
+      if (headerEl) {
+        headerEl.style.position = prevHeaderPosition;
+        headerEl.style.top = prevHeaderTop;
+        headerEl.style.left = prevHeaderLeft;
+        headerEl.style.right = prevHeaderRight;
+      }
+
+      window.scrollTo(0, scrollY);
+      htmlEl.style.scrollBehavior = prevHtmlScrollBehavior;
     };
   }, [hasOpenModal]);
 

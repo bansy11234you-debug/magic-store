@@ -8,7 +8,10 @@ interface HeaderProps {
 
 export function Header({ userStars, cartCount, onToggleCart }: HeaderProps) {
   return (
-    <div className="sticky top-0 z-40 shadow-xs w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md">
+    <div
+      id="site-header"
+      className="sticky top-0 z-40 shadow-xs w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md"
+    >
       {/* 1. 최상단 부엉이 택배 안내 바 */}
       <div className="bg-amber-100 border-b border-amber-200 text-amber-900 px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-medium w-full">
         <div className="max-w-6xl mx-auto w-full flex justify-between items-center gap-2 min-w-0">
