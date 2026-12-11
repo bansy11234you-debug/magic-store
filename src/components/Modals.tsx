@@ -18,12 +18,16 @@ export function DetailModal({ product, onClose, onAddToCart }: DetailModalProps)
       role="dialog"
       aria-modal="true"
       aria-label={`${product.name} 상세 정보`}
-      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
+      data-modal-root="true"
+      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border-2 border-pink-200 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+      <div
+        data-modal-scroll="true"
+        className="bg-white border-2 border-pink-200 rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y p-5 sm:p-6 relative shadow-2xl animate-[fadeIn_0.2s_ease-out]"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -125,12 +129,16 @@ export function CartModal({
       role="dialog"
       aria-modal="true"
       aria-label="마법 장바구니"
-      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
+      data-modal-root="true"
+      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border-2 border-pink-200 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl">
+      <div
+        data-modal-scroll="true"
+        className="bg-white border-2 border-pink-200 rounded-3xl max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y p-5 sm:p-6 relative shadow-2xl"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -144,7 +152,11 @@ export function CartModal({
           장바구니
         </h3>
 
-        <div id="cart-items-list" className="space-y-3 max-h-56 overflow-y-auto mb-4 pr-1">
+        <div
+          id="cart-items-list"
+          data-modal-scroll="true"
+          className="space-y-3 max-h-56 overflow-y-auto overscroll-contain touch-pan-y mb-4 pr-1"
+        >
           {cart.length === 0 ? (
             <p className="text-center text-xs text-purple-400 py-8 font-medium">
               장바구니가 아직 비어있습니다. 🪄
@@ -219,12 +231,16 @@ export function ReceiptModal({ receipt, onClose }: ReceiptModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="마법 주문 영수증"
-      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
+      data-modal-root="true"
+      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-amber-50/95 border-2 border-dashed border-amber-300 rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 relative shadow-2xl text-center">
+      <div
+        data-modal-scroll="true"
+        className="bg-amber-50/95 border-2 border-dashed border-amber-300 rounded-3xl max-w-sm w-full max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y p-5 sm:p-6 relative shadow-2xl text-center"
+      >
         <button
           type="button"
           onClick={onClose}
@@ -311,12 +327,16 @@ export function AlchemyModal({ recipe, onClose }: AlchemyModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="연금술 물약 완성"
-      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4"
+      data-modal-root="true"
+      className="fixed inset-0 bg-black/45 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border-2 border-pink-300 rounded-3xl max-w-xs w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 text-center relative shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+      <div
+        data-modal-scroll="true"
+        className="bg-white border-2 border-pink-300 rounded-3xl max-w-xs w-full max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y p-5 sm:p-6 text-center relative shadow-2xl animate-[fadeIn_0.2s_ease-out]"
+      >
         <button
           type="button"
           onClick={onClose}

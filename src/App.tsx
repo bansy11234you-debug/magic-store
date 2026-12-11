@@ -19,6 +19,7 @@ import {
   type MagicProduct,
 } from './data/magicMarketData';
 import {
+  canElementScrollInDirection,
   findProductById,
   pickRandomFortune,
   processCheckout,
@@ -46,12 +47,96 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
   const brewTimerRef = useRef<number | null>(null);
 
+  const hasOpenModal = Boolean(detailProduct || isCartOpen || receipt || alchemyRecipe);
+
   useEffect(() => {
     return () => {
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
       if (brewTimerRef.current) window.clearTimeout(brewTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!hasOpenModal) return;
+
+    const htmlEl = document.documentElement;
+    const bodyEl = document.body;
+    const scrollbarWidth = window.innerWidth - htmlEl.clientWidth;
+
+    const prevHtmlOverflow = htmlEl.style.overflow;
+    const prevHtmlOverscroll = htmlEl.style.overscrollBehavior;
+    const prevBodyOverflow = bodyEl.style.overflow;
+    const prevBodyOverscroll = bodyEl.style.overscrollBehavior;
+    const prevBodyPaddingRight = bodyEl.style.paddingRight;
+
+    htmlEl.style.overflow = 'hidden';
+    htmlEl.style.overscrollBehavior = 'none';
+    bodyEl.style.overflow = 'hidden';
+    bodyEl.style.overscrollBehavior = 'none';
+    if (scrollbarWidth > 0) {
+      bodyEl.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    let lastTouchY = 0;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 1) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+
+      const currentY = e.touches[0].clientY;
+      const deltaY = currentY - lastTouchY;
+      lastTouchY = currentY;
+
+      let node = e.target as HTMLElement | null;
+      let canScroll = false;
+
+      while (node && node !== document.body) {
+        if (node.dataset?.modalScroll === 'true') {
+          if (deltaY === 0 && node.scrollHeight > node.clientHeight + 1) {
+            canScroll = true;
+            break;
+          }
+          if (
+            canElementScrollInDirection(
+              node.scrollTop,
+              node.clientHeight,
+              node.scrollHeight,
+              deltaY
+            )
+          ) {
+            canScroll = true;
+            break;
+          }
+        }
+        if (node.dataset?.modalRoot === 'true') {
+          break;
+        }
+        node = node.parentElement;
+      }
+
+      if (!canScroll) {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchmove', onTouchMove, { passive: false });
+
+    return () => {
+      document.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('touchmove', onTouchMove);
+      htmlEl.style.overflow = prevHtmlOverflow;
+      htmlEl.style.overscrollBehavior = prevHtmlOverscroll;
+      bodyEl.style.overflow = prevBodyOverflow;
+      bodyEl.style.overscrollBehavior = prevBodyOverscroll;
+      bodyEl.style.paddingRight = prevBodyPaddingRight;
+    };
+  }, [hasOpenModal]);
 
   const showToast = useCallback((icon: string, title: string, msg: string) => {
     if (toastTimerRef.current) {

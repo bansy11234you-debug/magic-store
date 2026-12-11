@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   calculateCartTotal,
+  canElementScrollInDirection,
   findProductById,
   pickRandomFortune,
   processCheckout,
@@ -90,4 +91,22 @@ test('withBaseUrl prefixes root-relative asset paths for subpath deployments', (
     withBaseUrl('/src/assets/images/test.jpg', '/'),
     '/src/assets/images/test.jpg'
   );
+});
+
+test('canElementScrollInDirection locks background chaining at boundaries', () => {
+  // Non-overflowing container cannot scroll in any direction
+  assert.equal(canElementScrollInDirection(0, 600, 600, -10), false);
+  assert.equal(canElementScrollInDirection(0, 600, 600, 10), false);
+
+  // At top: finger drag up (deltaY < 0 -> scroll down) allowed; finger drag down (deltaY > 0 -> scroll up) blocked
+  assert.equal(canElementScrollInDirection(0, 500, 750, -12), true);
+  assert.equal(canElementScrollInDirection(0, 500, 750, 12), false);
+
+  // In middle: both directions allowed
+  assert.equal(canElementScrollInDirection(100, 500, 750, -12), true);
+  assert.equal(canElementScrollInDirection(100, 500, 750, 12), true);
+
+  // At bottom: finger drag up (deltaY < 0 -> scroll down) blocked; finger drag down (deltaY > 0 -> scroll up) allowed
+  assert.equal(canElementScrollInDirection(250, 500, 750, -12), false);
+  assert.equal(canElementScrollInDirection(250, 500, 750, 12), true);
 });

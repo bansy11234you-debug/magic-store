@@ -85,3 +85,21 @@ export function getCauldronBgClass(lastEmoji?: string): string {
   }
   return 'w-18 h-18 rounded-3xl bg-gradient-to-b from-purple-100 to-pink-100 flex items-center justify-center text-3xl shadow-inner relative transition-colors duration-500';
 }
+
+export function canElementScrollInDirection(
+  scrollTop: number,
+  clientHeight: number,
+  scrollHeight: number,
+  deltaY: number
+): boolean {
+  if (scrollHeight <= clientHeight + 1) {
+    return false;
+  }
+  if (deltaY > 0) {
+    return scrollTop > 0;
+  }
+  if (deltaY < 0) {
+    return scrollTop + clientHeight < scrollHeight - 1;
+  }
+  return false;
+}
